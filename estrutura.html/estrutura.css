@@ -1,0 +1,191 @@
+/* ===== VARIÁVEIS GLOBAIS ===== */
+:root {
+  --primary-color: #4b9cd3;
+  --secondary-color: #ffb703;
+  --background-color: #f5f5f5;
+  --text-color: #222;
+  --card-bg: #fff;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* ===== MODO ESCURO ===== */
+body.dark {
+  --primary-color: #90caf9;
+  --secondary-color: #ffd166;
+  --background-color: #1c1c1c;
+  --text-color: #eee;
+  --card-bg: #2a2a2a;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ===== ESTILOS GERAIS ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+  background: var(--primary-color);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+header h1 span {
+  color: var(--secondary-color);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--secondary-color);
+}
+
+/* ===== BOTÃO DE TEMA ===== */
+header button {
+  background: var(--secondary-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #222;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+header button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== SEÇÃO INTRO ===== */
+.intro {
+  padding: 2rem;
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px var(--shadow);
+  border-radius: 12px;
+  margin: 2rem;
+}
+
+.intro ul {
+  list-style: square inside;
+}
+
+/* ===== POSTS + ASIDE ===== */
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.post {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* pseudo-elemento decorativo */
+.post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary-color);
+  transition: background 0.4s;
+}
+
+.post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px var(--shadow);
+}
+
+.post:hover::before {
+  background: var(--secondary-color);
+}
+
+/* ===== ASIDE ===== */
+aside {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* ===== BOTÕES ===== */
+.btn {
+  display: inline-block;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 1rem;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+  background: var(--secondary-color);
+  color: #222;
+  transform: scale(1.05);
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+  text-align: center;
+  background: var(--primary-color);
+  color: white;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ===== ANIMAÇÃO ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post, .intro, aside {
+  animation: fadeIn 0.6s ease-in;
+}
